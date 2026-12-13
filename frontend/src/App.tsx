@@ -344,7 +344,7 @@ export function Canvas() {
         maxZoom={4}
         fitView
         fitViewOptions={{ minZoom: 0.5, maxZoom: 2 }}
-        colorMode="dark"
+        forceColorMode="dark"
       >
         <Background />
         <Controls />

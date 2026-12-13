@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NodeChangeset } from "@xyflow/react";
 import { DEFAULT_CATEGORIES, normalizeOrder } from "./types";
 import { migrateLegacyPrompts, resetHistory, useStore, type LbNode } from "./store";
 
@@ -111,7 +112,7 @@ describe("undo/redo", () => {
 
   it("does not record selection changes", () => {
     useStore.getState().select("c1");
-    useStore.getState().onNodesChange([{ id: "c1", type: "select", selected: true }]);
+    useStore.getState().onNodesChange(new NodeChangeset([{ id: "c1", type: "select", selected: true }]));
     settle();
     expect(useStore.getState().canUndo).toBe(false);
   });

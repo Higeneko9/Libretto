@@ -1,12 +1,10 @@
 import {
   addEdge,
-  applyEdgeChanges,
-  applyNodeChanges,
   type Connection,
   type Edge,
-  type EdgeChange,
   type Node,
-  type NodeChange,
+  type OnEdgesChange,
+  type OnNodesChange,
 } from "@xyflow/react";
 import { create } from "zustand";
 import { api, setApiLibrary, setApiLocale, type Graph } from "./api";
@@ -210,8 +208,8 @@ interface State {
   activeId: string | null;
   sceneReady: boolean;
   tabsBusy: boolean;
-  onNodesChange: (changes: NodeChange<LbNode>[]) => void;
-  onEdgesChange: (changes: EdgeChange[]) => void;
+  onNodesChange: OnNodesChange<LbNode>;
+  onEdgesChange: OnEdgesChange<Edge>;
   onConnect: (connection: Connection) => void;
   select: (id: string | null) => void;
   addNode: (type: string, data: GraphNodeData, position: { x: number; y: number }, replaceId?: string) => void;
@@ -494,8 +492,8 @@ export const useStore = create<State>((set, get) => {
     canRedo: false,
     undo: () => stepHistory(undoStack, redoStack),
     redo: () => stepHistory(redoStack, undoStack),
-    onNodesChange: (changes) => set({ nodes: applyNodeChanges(changes, get().nodes) }),
-    onEdgesChange: (changes) => set({ edges: applyEdgeChanges(changes, get().edges) }),
+    onNodesChange: (changes) => set({ nodes: changes.applyTo(get().nodes) }),
+    onEdgesChange: (changes) => set({ edges: changes.applyTo(get().edges) }),
     onConnect: (connection) => set({ edges: addEdge(connection, get().edges) }),
     select: (id) => set({ selectedId: id }),
     focusId: null,
